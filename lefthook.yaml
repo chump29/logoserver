@@ -3,12 +3,14 @@
 glob_matcher: doublestar
 
 pre-commit:
+  fail_on_changes: always
   parallel: true
   jobs:
     - name: cSpell
       run: bun run --bun cspell --dot --no-must-find-files {staged_files}
 
-    - name: TS Check
+    - name: TS
+      glob: "**/*.{ts,tsx}"
       run: bun check
 
     - name: JSON/MD/TS/YAML
@@ -16,7 +18,9 @@ pre-commit:
       run: bun run --bun biome ci --no-errors-on-unmatched --error-on-warnings {staged_files}
 
     - name: Deps
+      glob: "{package.json,bun.lock}"
       run: bun run deps
 
     - name: Scan
+      glob: "{package.json,bun.lock}"
       run: bun run scan

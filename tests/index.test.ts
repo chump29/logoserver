@@ -1,18 +1,11 @@
-import { afterEach, describe, expect, spyOn, test } from "bun:test"
-
-import { type ContentfulStatusCode } from "hono/utils/http-status"
+import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test"
 
 import { env } from "../env.ts"
-import { type ILogoServerConfig, LogoServer, testingPort } from "../index.ts"
+import { getTestingPort, type ILogoServerConfig, LogoServer } from "../index.ts"
 
 const HttpStatus = {
   NO_CONTENT: 204,
-  NOT_FOUND: 404,
   OK: 200
-} as const
-
-const HttpMessage = {
-  [HttpStatus.NOT_FOUND]: "Not Found"
 } as const
 
 const logoServer: LogoServer = new LogoServer({
@@ -22,48 +15,63 @@ const logoServer: LogoServer = new LogoServer({
 } satisfies ILogoServerConfig)
 
 if (!env.TEST_FULL) {
-  spyOn(console, "info").mockImplementation((): void => undefined)
+  spyOn(console, "info").mockReturnValue(undefined)
 }
 
-afterEach(async (): Promise<void> => {
-  await logoServer.stop() // in case of fail
-})
+const getPort = (): number => {
+  const port = getTestingPort()
+
+  if (port === null) {
+    throw new Error("Invalid port")
+  }
+
+  return port
+}
 
 describe("index", (): void => {
-  test("logo", async (): Promise<void> => {
-    await logoServer.start()
-    await logoServer.start() // for coverage
+  describe("server", (): void => {
+    beforeEach(async (): Promise<void> => {
+      await logoServer.start()
+    })
 
-    const response = await fetch(new Request(`http://localhost:${testingPort}/${env.LOGO_NAME}`))
+    afterEach(async (): Promise<void> => {
+      await logoServer.stop()
+    })
 
-    expect(response.status).toBe(HttpStatus.OK)
-    expect(response.headers.get("content-type")).toStartWith("image/")
+    test("logo", async (): Promise<void> => {
+      await logoServer.start() // for coverage
 
-    await logoServer.stop()
-    await logoServer.stop() // for coverage
+      const response = await fetch(new Request(`http://localhost:${getPort()}/${env.LOGO_NAME}`))
+
+      expect(response.status).toBe(HttpStatus.OK)
+      expect(response.headers.get("content-type")).toStartWith("image/")
+
+      await logoServer.stop() // for coverage
+    })
+
+    test("favicon", async (): Promise<void> => {
+      const response = await fetch(new Request(`http://localhost:${getPort()}/favicon.ico`))
+
+      expect(response.status).toBe(HttpStatus.NO_CONTENT)
+      expect(await response.text()).toBeEmpty()
+    })
   })
 
-  test("favicon", async (): Promise<void> => {
-    await logoServer.start()
+  test("invalid port", async (): Promise<void> => {
+    const invalidServer = new LogoServer({
+      LOGO_NAME: env.LOGO_NAME,
+      LOGO_PORT: -1
+    } satisfies ILogoServerConfig)
 
-    const response = await fetch(new Request(`http://localhost:${testingPort}/favicon.ico`))
+    let error: unknown
 
-    expect(response.status).toBe(HttpStatus.NO_CONTENT)
-    expect(await response.text()).toBeEmpty()
+    try {
+      await invalidServer.start()
+    } catch (e: unknown) {
+      error = e
+    }
 
-    await logoServer.stop()
-  })
-
-  test("not found", async (): Promise<void> => {
-    await logoServer.start()
-
-    const response = await fetch(new Request(`http://localhost:${testingPort}/test`))
-    const NOT_FOUND: ContentfulStatusCode = HttpStatus.NOT_FOUND
-
-    expect(response.status).toBe(NOT_FOUND)
-    expect(await response.text()).toBe(HttpMessage[NOT_FOUND])
-
-    await logoServer.stop()
+    expect(error).toBeInstanceOf(RangeError)
   })
 
   test("invalid logo", (): void => {

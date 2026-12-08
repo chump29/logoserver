@@ -47,6 +47,7 @@ let instance: Nullable<Promise<BunServer>> = null
 
 /** For testing only */
 let testingPort: Nullable<number> = null
+const getTestingPort = (): Nullable<number> => testingPort
 
 const ext = [".png", ".webp", ".jpg", ".jpeg", ".gif"] as const
 
@@ -167,4 +168,4 @@ class LogoServer implements ILogoServerConfig {
   }
 }
 
-export { type ILogoServerConfig, LogoServer, testingPort }
+export { getTestingPort, type ILogoServerConfig, LogoServer }

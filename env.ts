@@ -1,4 +1,4 @@
-import { printVars } from "@postfmly/logger"
+import { error, printVars } from "@postfmly/logger"
 
 import { bool, cleanEnv, makeExactValidator, str } from "envalid"
 import { integer, literal, maxValue, minValue, nonEmpty, parse, pipe, string, toNumber, trim, union } from "valibot"
@@ -24,7 +24,7 @@ const env = cleanEnv(Bun.env, {
 })
 
 if (import.meta.main) {
-  printVars(env)
+  printVars(env).catch(error)
 }
 
 export { env }
