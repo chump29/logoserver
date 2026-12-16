@@ -53,7 +53,7 @@ await logoServer.stop()
 ### Linting
 
 ```bash
-bun run lint
+bun lint
 ```
 
 ---
@@ -65,13 +65,13 @@ bun run lint
 bun run test
 
 # Test only (verbose)
-bun run test:full
+bun test:full
 
 # Tests w/Coverage
-bun run test:coverage
+bun test:coverage
 
 # Tests w/Coverage (verbose)
-bun run test:coverage:full
+bun test:coverage:full
 ```
 
 ---
@@ -104,7 +104,7 @@ bun run test:coverage:full
 
 ###### _NOTES:_
 
-- ###### _Includes building package_
+- ###### _Includes building and linting package_
 
 - ###### _Increments `patch` version in `package.json`_
 

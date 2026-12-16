@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": ["bunup.config.ts", "index.ts"],
+  "ignoreBinaries": ["biome", "cspell", "cve-lite", "knip-bun", "lefthook"],
+  "ignoreDependencies": ["@postfmly/config"],
+  "includeEntryExports": true,
+  "ignoreIssues": {
+    "bunup.config.ts": ["exports"]
+  }
+}

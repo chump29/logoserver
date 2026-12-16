@@ -115,7 +115,7 @@ class LogoServer implements ILogoServerConfig {
   }
 
   /** Start logo server */
-  start = async (): Promise<void> => {
+  readonly start = async (): Promise<void> => {
     if (instance !== null) {
       await instance // block
 
@@ -143,7 +143,7 @@ class LogoServer implements ILogoServerConfig {
   }
 
   /** Stop logo server */
-  stop = async (): Promise<void> => {
+  readonly stop = async (): Promise<void> => {
     const current = instance
 
     if (current !== null) {
