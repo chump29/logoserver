@@ -6,6 +6,11 @@ pre-commit:
   fail_on_changes: always
   parallel: true
   jobs:
+    - &package
+      name: package.json
+      glob: "package.json"
+      run: bun lint:package
+
     - name: cSpell
       run: bun --bun cspell --dot --no-must-find-files {staged_files}
 
@@ -30,15 +35,18 @@ dist:
   parallel: true
   files: find dist -type f
   jobs:
+    - <<: *package
+      glob: "dist/package.json"
+
     - name: cSpell
       run: bun --bun cspell --dot --no-must-find-files {files}
 
     - name: TS
-      glob: "dist/**/*.ts"
+      glob: "dist/*.ts"
       run: bun check {files}
 
     - name: JSON/MD/TS/YAML
-      glob: "dist/**/*.{json,md,ts,yaml}"
+      glob: "dist/*.{json,md,ts,yaml}"
       run: bun biome ci --vcs-enabled=false --no-errors-on-unmatched --error-on-warnings {files}
 
     - <<: *scan

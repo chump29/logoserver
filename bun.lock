@@ -14,12 +14,13 @@
         "valibot": "^1.6.0",
       },
       "devDependencies": {
-        "@postfmly/config": "^1.6.63",
+        "@postfmly/config": "^1.6.64",
         "bunup": "^0.16.32",
       },
     },
   },
   "overrides": {
+    "strip-json-comments": "5.1.0",
     "undici-types": "8.14.1",
   },
   "packages": {
@@ -347,7 +348,7 @@
 
     "@oxc-transform/binding-win32-x64-msvc": ["@oxc-transform/binding-win32-x64-msvc@0.93.0", "https://npm.postfmly.com/@oxc-transform/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.93.0.tgz", { "os": "win32", "cpu": "x64" }, "sha512-6QN3DEaEw3eWioWEFRgNsTvYq8czYSnpkjB2za+/WdLN0g5FzOl2ZEfNiPrBWIPnSmjUmDWtWVWcSjwY7fX5/Q=="],
 
-    "@postfmly/config": ["@postfmly/config@1.6.63", "https://npm.postfmly.com/@postfmly/config/-/config-1.6.63.tgz", { "dependencies": { "@biomejs/biome": "^2.6.11", "@types/bun": "^1.4.5", "@types/node": "^26.6.12", "cspell": "^10.7.0", "cve-lite-cli": "^1.48.0", "globals": "^17.15.0", "knip": "^6.56.0", "lcov-total": "^2.1.1", "lefthook": "^2.3.3" }, "os": "linux", "cpu": [ "x64", "arm64", ], "bin": { "link-configs": "bin/link-configs" } }, "sha512-GkBViI98FfEPVxU93bCpKUkHLuDFzp+F2NnJ0CDX8DWivCNE6exx+Bmv8237BHYbFx3fruZ+4ZyXJzHa9BRKqQ=="],
+    "@postfmly/config": ["@postfmly/config@1.6.64", "https://npm.postfmly.com/@postfmly/config/-/config-1.6.64.tgz", { "dependencies": { "@biomejs/biome": "^2.6.11", "@types/bun": "^1.4.5", "@types/node": "^26.6.12", "cspell": "^10.7.0", "cve-lite-cli": "^1.48.0", "globals": "^17.15.0", "knip": "^6.56.0", "lcov-total": "^2.1.1", "lefthook": "^2.3.3" }, "os": "linux", "cpu": [ "x64", "arm64", ], "bin": { "link-configs": "bin/link-configs" } }, "sha512-IBuIneAr7K3sibsi8/puRtVqZoFal70a3Fo4HNFQ+XGgsPWueKQVf8RSeZv4CEdUzVEpe25kqxK4af9sLPgQJw=="],
 
     "@postfmly/logger": ["@postfmly/logger@1.2.12", "https://npm.postfmly.com/@postfmly/logger/-/logger-1.2.12.tgz", { "dependencies": { "ansis": "^4.5.0", "browser-or-node": "^3.0.0", "colord": "^2.14.0", "sort-keys": "^6.0.1", "ts-pattern": "^5.9.2" }, "cpu": [ "x64", "arm64", ] }, "sha512-6Hx/79W8xT/4j1vWIZoVpKCipJkLdfuEbmgqXaTMADaPhQBAE/uyeJJK8v1CaJ7mLKjjvOlF6OVy2wYuFUT5ww=="],
 
@@ -355,7 +356,7 @@
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "https://npm.postfmly.com/@standard-schema/spec/-/spec-1.1.0.tgz", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
-    "@streetsidesoftware/auto-resolve-map": ["@streetsidesoftware/auto-resolve-map@1.0.1", "https://npm.postfmly.com/@streetsidesoftware/auto-resolve-map/-/auto-resolve-map-1.0.1.tgz", {}, "sha512-4MYCw4F+xdLJgBaPYQ8fxbCqwZpjUBPVJbXvLw9b9HNkcuTV3JmoajsYibKgvP92RKqjXUtqwF5tIfK9oRMuEg=="],
+    "@streetsidesoftware/auto-resolve-map": ["@streetsidesoftware/auto-resolve-map@1.0.2", "https://npm.postfmly.com/@streetsidesoftware/auto-resolve-map/-/auto-resolve-map-1.0.2.tgz", {}, "sha512-393qEhaCDxe966AkPjSZlvucTIpPH9VecLrZ0ACSW0KdSAAZqmF0ECnUU/em1JBz0/F7oWmc6WtUwz+UH8tEGQ=="],
 
     "@streetsidesoftware/unindent": ["@streetsidesoftware/unindent@1.0.1", "https://npm.postfmly.com/@streetsidesoftware/unindent/-/unindent-1.0.1.tgz", {}, "sha512-ZXfg7MT3AT9ZOq/hgzbqNc01zVPG+PFkr+kbB2OHlMcNrtvK10ZPkNgy38MqTErjNeajh4VG1sSSv5zIyjOXxg=="],
 
@@ -459,7 +460,7 @@
 
     "jiti": ["jiti@2.7.0", "https://npm.postfmly.com/jiti/-/jiti-2.7.0.tgz", { "bin": { "jiti": "lib/jiti-cli.mjs" } }, "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ=="],
 
-    "knip": ["knip@6.56.0", "https://npm.postfmly.com/knip/-/knip-6.56.0.tgz", { "dependencies": { "formatly": "^0.12.3", "get-tsconfig": "4.14.7", "globster": "^1.0.1", "jiti": "^2.7.0", "oxc-parser": "^0.162.0", "oxc-resolver": "11.25.0", "picomatch": "^4.0.7", "smol-toml": "^1.9.1", "strip-json-comments": "5.1.0", "unbash": "^6.0.6", "yaml": "^2.9.1" }, "bin": { "knip": "bin/knip.js", "knip-bun": "bin/knip-bun.js" } }, "sha512-G4J4elDW07P/LHRQosNL2UZghTN+0sjYYaY0dg8e6+gbqhoddguY0oLv0gz4Eb3oUhX0cHTs2N51AInFqD0Ehg=="],
+    "knip": ["knip@6.56.2", "https://npm.postfmly.com/knip/-/knip-6.56.2.tgz", { "dependencies": { "formatly": "^0.12.3", "get-tsconfig": "4.14.7", "globster": "^1.0.1", "jiti": "^2.7.0", "oxc-parser": "^0.162.0", "oxc-resolver": "11.25.0", "picomatch": "^4.0.7", "smol-toml": "^1.9.1", "strip-json-comments": "5.0.3", "unbash": "^6.0.6", "yaml": "^2.9.1" }, "bin": { "knip": "bin/knip.js", "knip-bun": "bin/knip-bun.js" } }, "sha512-N20BDG8LLMj8x6KdNuEmzvXvYyJO/iEeCjNwcbt4SZ4Elx3ziWPrwqwtVpoXCssAi5sqdoM+8GD3FRZyPqLjJw=="],
 
     "lcov-total": ["lcov-total@2.1.1", "https://npm.postfmly.com/lcov-total/-/lcov-total-2.1.1.tgz", { "bin": { "lcov-total": "bin/cmd.js" } }, "sha512-PHk0K1N4TVAZErw4uxeinmJnJn3OL7k4C1QK+Cjua4pLKZ8hMiB1ABc2p7NgpNMXo37P97F2UobMkt1//aS72Q=="],
 

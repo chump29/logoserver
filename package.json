@@ -7,6 +7,10 @@
     "server"
   ],
   "homepage": "https://github.com/chump29/logoserver",
+  "bugs": {
+    "url": "https://github.com/chump29/logoserver/issues",
+    "email": "admin@postfmly.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chump29/logoserver.git"
@@ -24,9 +28,10 @@
     "env": "bun env.ts",
     "env:test": "NODE_ENV=test bun env.ts",
     "preinstall": "bunx --bun only-allow bun",
-    "lint": "bun lint:spell && bun lint:ts && bun lint:biome",
+    "lint": "bun lint:package && bun lint:spell && bun lint:ts && bun lint:biome",
     "lint:biome": "biome check --write --verbose --error-on-warnings",
     "lint:dist": "lefthook run dist",
+    "lint:package": "bunx --bun package-json-validator-cli --warnings --recommendations",
     "lint:spell": "bun --bun cspell --dot .",
     "lint:ts": "bun check",
     "prepare": "lefthook install || :",
@@ -42,6 +47,7 @@
     "updates": "bunx --bun npm-check-updates --dep overrides,prod,dev --cooldown 0 --install never --packageManager bun --peer"
   },
   "overrides": {
+    "strip-json-comments": "5.1.0",
     "undici-types": "8.14.1"
   },
   "dependencies": {
@@ -54,7 +60,7 @@
     "valibot": "^1.6.0"
   },
   "devDependencies": {
-    "@postfmly/config": "^1.6.63",
+    "@postfmly/config": "^1.6.64",
     "bunup": "^0.16.32"
   },
   "packageManager": "bun@1.4.5",
@@ -62,6 +68,9 @@
     "bun": "^1.4.5"
   },
   "engineStrict": true,
+  "os": [
+    "linux"
+  ],
   "cpu": [
     "x64",
     "arm64"
