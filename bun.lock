@@ -6,8 +6,8 @@
       "name": "@postfmly/logoserver",
       "dependencies": {
         "@hono/bun": "^1.0.2",
-        "@postfmly/logger": "^1.2.12",
-        "@postfmly/types": "^1.0.15",
+        "@postfmly/logger": "^1.2.13",
+        "@postfmly/types": "^1.0.16",
         "envalid": "^9.0.0",
         "get-port": "^7.2.0",
         "hono": "^5.0.3",
@@ -350,9 +350,9 @@
 
     "@postfmly/config": ["@postfmly/config@1.6.64", "https://npm.postfmly.com/@postfmly/config/-/config-1.6.64.tgz", { "dependencies": { "@biomejs/biome": "^2.6.11", "@types/bun": "^1.4.5", "@types/node": "^26.6.12", "cspell": "^10.7.0", "cve-lite-cli": "^1.48.0", "globals": "^17.15.0", "knip": "^6.56.0", "lcov-total": "^2.1.1", "lefthook": "^2.3.3" }, "os": "linux", "cpu": [ "x64", "arm64", ], "bin": { "link-configs": "bin/link-configs" } }, "sha512-IBuIneAr7K3sibsi8/puRtVqZoFal70a3Fo4HNFQ+XGgsPWueKQVf8RSeZv4CEdUzVEpe25kqxK4af9sLPgQJw=="],
 
-    "@postfmly/logger": ["@postfmly/logger@1.2.12", "https://npm.postfmly.com/@postfmly/logger/-/logger-1.2.12.tgz", { "dependencies": { "ansis": "^4.5.0", "browser-or-node": "^3.0.0", "colord": "^2.14.0", "sort-keys": "^6.0.1", "ts-pattern": "^5.9.2" }, "cpu": [ "x64", "arm64", ] }, "sha512-6Hx/79W8xT/4j1vWIZoVpKCipJkLdfuEbmgqXaTMADaPhQBAE/uyeJJK8v1CaJ7mLKjjvOlF6OVy2wYuFUT5ww=="],
+    "@postfmly/logger": ["@postfmly/logger@1.2.13", "https://npm.postfmly.com/@postfmly/logger/-/logger-1.2.13.tgz", { "dependencies": { "ansis": "^4.6.0", "browser-or-node": "^3.0.0", "colord": "^2.14.1", "sort-keys": "^6.0.1", "ts-pattern": "^5.9.2" }, "os": "linux", "cpu": [ "x64", "arm64", ] }, "sha512-8bGW6MahFcN+XfBjdmVzqkZ3lwXfUcv1to9HbtRa24lRP1wIcvPY3YmjIqE/J/JuI82GxH5g8nFr40hTlANSow=="],
 
-    "@postfmly/types": ["@postfmly/types@1.0.15", "https://npm.postfmly.com/@postfmly/types/-/types-1.0.15.tgz", { "cpu": [ "x64", "arm64", ] }, "sha512-UnDcoTOL7YeE78hnPedk49R0xKYtL9/4o6kYqayTyvvrcP79/G95nCzSYay7qGu1TCJvCMrsGOLHgxXY0EWbSw=="],
+    "@postfmly/types": ["@postfmly/types@1.0.16", "https://npm.postfmly.com/@postfmly/types/-/types-1.0.16.tgz", { "os": "linux", "cpu": [ "x64", "arm64", ] }, "sha512-pFCGnQbfUbdUGZG8dflmgdSEXONtFbtDj5+kjZxe6XBSGppdY2UWQryJ7qf3vZ/wCKZVj6APR3P8JLVXXm/7Hg=="],
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "https://npm.postfmly.com/@standard-schema/spec/-/spec-1.1.0.tgz", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
