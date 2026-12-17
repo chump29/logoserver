@@ -1,7 +1,9 @@
 import { defineConfig } from "bunup"
 import { copy } from "bunup/plugins"
 
-const additionalFiles = ["LICENSE", "package.json", "README.md"]
+const additionalFiles = ["LICENSE", "package.json", "README.md"].toSorted((a: string, b: string): number =>
+  a.localeCompare(b)
+)
 
 export default defineConfig({
   footer: "// ♡ ᓚᘏᗢ ♡",
