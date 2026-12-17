@@ -12,7 +12,7 @@ pre-commit:
       run: bun lint:package
 
     - name: cSpell
-      run: bun --bun cspell --dot --no-must-find-files {staged_files}
+      run: bun cspell --dot --no-must-find-files {staged_files}
 
     - name: TS
       glob: "**/*.ts"
@@ -39,7 +39,7 @@ dist:
       glob: "dist/package.json"
 
     - name: cSpell
-      run: bun --bun cspell --dot --no-must-find-files {files}
+      run: bun cspell --dot --no-must-find-files {files}
 
     - name: TS
       glob: "dist/*.ts"
