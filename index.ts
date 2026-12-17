@@ -55,29 +55,29 @@ const ext = [".png", ".webp", ".jpg", ".jpeg", ".gif"] as const
 class LogoServer implements ILogoServerConfig {
   readonly DEBUG: boolean
   readonly LOGO_IPV6: boolean
-  readonly LOGO_NAME?: string
+  readonly LOGO_NAME: string
   readonly LOGO_PATH: string
   readonly LOGO_PORT: "random" | number
 
-  private get logo(): string {
-    // biome-ignore lint/style/noNonNullAssertion: only called if defined
-    return join(this.LOGO_PATH, this.LOGO_NAME!)
-  }
+  private readonly logo: string
 
   /** Logo server constructor
    * @summary config The configuration
    * @see {@link ILogoServerConfig} */
   constructor(config: ILogoServerConfig) {
+    const logoName = config.LOGO_NAME ?? env.LOGO_NAME
+
+    if (logoName === undefined || !ext.some((e: string): boolean => logoName.endsWith(e))) {
+      throw new Error("Invalid LOGO_NAME")
+    }
+
     this.DEBUG = config.DEBUG ?? env.DEBUG
     this.LOGO_IPV6 = config.LOGO_IPV6 ?? env.LOGO_IPV6
-    this.LOGO_NAME = config.LOGO_NAME ?? env.LOGO_NAME
+    this.LOGO_NAME = logoName
     this.LOGO_PATH = config.LOGO_PATH ?? env.LOGO_PATH
     this.LOGO_PORT = config.LOGO_PORT ?? env.LOGO_PORT
 
-    const logoName = this.LOGO_NAME // scope
-    if (!(logoName && ext.some((e: string): boolean => logoName.endsWith(e)))) {
-      throw new Error("Invalid LOGO_NAME")
-    }
+    this.logo = join(this.LOGO_PATH, logoName)
   }
 
   private readonly server = async (): Promise<BunServer> => {
