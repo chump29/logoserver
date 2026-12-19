@@ -53,7 +53,7 @@ await logoServer.stop()
 ### Linting
 
 ```bash
-bun lint
+bun run lint
 ```
 
 ---

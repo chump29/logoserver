@@ -1,6 +1,6 @@
 {
   "name": "@postfmly/logoserver",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "description": "Logo server",
   "keywords": [
     "logo",
@@ -52,20 +52,20 @@
   },
   "dependencies": {
     "@hono/bun": "^1.0.2",
-    "@postfmly/logger": "^1.2.14",
-    "@postfmly/types": "^1.0.16",
+    "@postfmly/logger": "^1.2.15",
+    "@postfmly/types": "^1.0.19",
     "envalid": "^9.0.0",
     "get-port": "^7.2.0",
     "hono": "^5.0.3",
     "valibot": "^1.6.0"
   },
   "devDependencies": {
-    "@postfmly/config": "^1.6.66",
+    "@postfmly/config": "^1.6.73",
     "bunup": "^0.16.32"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": "^1.4.5"
+    "bun": "^1.5.0"
   },
   "engineStrict": true,
   "os": [

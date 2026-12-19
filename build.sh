@@ -1,6 +1,6 @@
 #!/usr/bin/env -S bash -e
 
-bun lint
+bun run lint
 echo
 ./docs.sh
 

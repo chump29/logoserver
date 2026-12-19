@@ -4,7 +4,7 @@
 
 ---
 
-![Bun](https://img.shields.io/badge/Bun-1.4.5-informational?style=plastic&logo=bun "Bun") &nbsp;
+![Bun](https://img.shields.io/badge/Bun-1.5.0-informational?style=plastic&logo=bun "Bun") &nbsp;
 ![Hono](https://img.shields.io/badge/Hono-5.0.3-informational?style=plastic&logo=hono "Hono")
 
 ![CodeQL](https://github.com/chump29/logger/workflows/CodeQL/badge.svg "CodeQL") &nbsp;
@@ -53,7 +53,7 @@ await logoServer.stop()
 ### Linting
 
 ```bash
-bun lint
+bun run lint
 ```
 
 ---
